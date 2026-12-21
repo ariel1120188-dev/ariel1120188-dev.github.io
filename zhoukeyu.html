@@ -1,0 +1,913 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANIEL ZHOU | 周柯宇</title>
+
+<style>
+:root {
+  --green: #173b27;
+  --cream: #f4f0e6;
+  --gold: #c6a96b;
+  --light: #fffdf7;
+  --gray: #77766e;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+header {
+  background: var(--green);
+  color: var(--cream);
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: var(--green);
+  color: var(--cream);
+  border-top: 1px solid #ffffff30;
+}
+
+.hero .small {
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 8vw, 75px);
+  letter-spacing: 5px;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #e3dfd2;
+  letter-spacing: 2px;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 30px;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+section {
+  padding: 75px 8%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title .en {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.section-title p {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+/* 介紹區 */
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.profile-image {
+  min-height: 390px;
+  background: #e5dfcf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--gray);
+  padding: 20px;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+}
+
+.profile-info h3 {
+  font-family: Georgia, serif;
+  font-size: 35px;
+  margin: 0 0 20px;
+}
+
+.profile-info p {
+  line-height: 2;
+  color: #55584e;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.info-item {
+  border-bottom: 1px solid #d4cdbb;
+  padding: 12px 0;
+}
+
+.info-item span {
+  display: block;
+  color: var(--gray);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.info-item strong {
+  font-size: 15px;
+}
+
+.work-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.work-tag {
+  border: 1px solid #b9b19d;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+
+/* 問答區 */
+
+#quiz {
+  background: #eae5d8;
+  max-width: none;
+}
+
+.quiz-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.question {
+  background: var(--light);
+  padding: 25px;
+  margin-bottom: 18px;
+  border-left: 3px solid var(--gold);
+}
+
+.question h3 {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.question label {
+  display: block;
+  padding: 11px 14px;
+  margin-top: 8px;
+  background: #f4f0e6;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 14px;
+}
+
+.question label:hover {
+  background: #e5dfcf;
+}
+
+.question input {
+  margin-right: 10px;
+  accent-color: var(--green);
+}
+
+.quiz-btn, .draw-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 14px 35px;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+.quiz-btn:hover, .draw-btn:hover {
+  background: #315d40;
+}
+
+#quizResult {
+  margin-top: 25px;
+  background: var(--light);
+  padding: 25px;
+  line-height: 2;
+  display: none;
+}
+
+.correct {
+  color: #287344;
+}
+
+.wrong {
+  color: #b04b3d;
+}
+
+/* 抽卡區 */
+
+.draw-area {
+  text-align: center;
+}
+
+.draw-subtitle {
+  color: var(--gray);
+  margin-bottom: 35px;
+}
+
+.card-stage {
+  width: min(280px, 85vw);
+  height: 390px;
+  margin: 0 auto 25px;
+  perspective: 1000px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .8s;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-front {
+  background: var(--green);
+  border: 5px solid var(--gold);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.card-front .star {
+  font-size: 55px;
+  color: var(--gold);
+}
+
+.card-front h3 {
+  font-family: Georgia, serif;
+  letter-spacing: 4px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: white;
+  border: 5px solid var(--gold);
+}
+
+.card-back img {
+  width: 100%;
+  height: 305px;
+  object-fit: cover;
+  background: #e5dfcf;
+}
+
+.card-caption {
+  padding: 12px;
+  color: var(--green);
+}
+
+.card-caption h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.card-caption p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.rarity {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 8px;
+  background: #e8e5dd;
+}
+
+.rarity.SSR {
+  background: #f4df9c;
+  color: #815b00;
+}
+
+.rarity.稀有 {
+  background: #dce8f7;
+  color: #345b91;
+}
+
+.draw-btn {
+  margin: 10px;
+}
+
+#drawMessage {
+  color: var(--gray);
+  min-height: 25px;
+  font-size: 14px;
+}
+
+.collection {
+  margin-top: 65px;
+}
+
+.collection h3 {
+  font-size: 22px;
+  text-align: center;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.collection-item {
+  background: white;
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #ddd5c2;
+}
+
+.collection-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #e5dfcf;
+}
+
+.collection-item p {
+  font-size: 12px;
+  margin: 8px 0 3px;
+}
+
+.collection-empty {
+  grid-column: 1 / -1;
+  color: var(--gray);
+  text-align: center;
+  padding: 25px;
+}
+
+footer {
+  background: var(--green);
+  color: var(--cream);
+  text-align: center;
+  padding: 35px 15px;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+@media(max-width: 700px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .profile {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-image img {
+    height: 350px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DANIEL ZHOU</div>
+  <nav>
+    <a href="#about">INTRODUCTION</a>
+    <a href="#quiz">QUIZ</a>
+    <a href="#draw">CARD DRAW</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="small">A FAN COLLECTION WEBSITE</div>
+  <h1>ZHOU KEYU</h1>
+  <p>周柯宇 · 演員 · 歌手 · INTO1</p>
+  <a href="#about">EXPLORE MORE</a>
+</div>
+
+<!-- 介紹欄 -->
+
+<section id="about">
+  <div class="section-title">
+    <div class="en">INTRODUCTION</div>
+    <h2>人物介紹</h2>
+    <p>認識周柯宇的更多故事</p>
+  </div>
+
+  <div class="profile">
+    <div class="profile-image">
+      <!-- 可自行替換成介紹照片 -->
+      <img src="cards/card-1.jpg"
+           alt="周柯宇"
+           onerror="this.style.display='none'; this.parentElement.innerText='在 cards 資料夾放入 card-1.jpg 作為介紹照片';">
+    </div>
+
+    <div class="profile-info">
+      <h3>Daniel Zhou</h3>
+      <p>
+        周柯宇，2002年5月17日出生，
+        中國內地男演員、歌手。
+        曾參加選秀節目《創造營2021》，
+        並以 INTO1 成員身分展開團體活動。
+        此後持續參與影視作品與音樂活動。
+      </p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span>中文姓名</span>
+          <strong>周柯宇</strong>
+        </div>
+        <div class="info-item">
+          <span>英文姓名</span>
+          <strong>Daniel Zhou</strong>
+        </div>
+        <div class="info-item">
+          <span>生日</span>
+          <strong>2002.05.17</strong>
+        </div>
+        <div class="info-item">
+          <span>粉絲名稱</span>
+          <strong>宇航員</strong>
+        </div>
+      </div>
+
+      <h4>代表影視作品</h4>
+      <div class="work-list">
+        <span class="work-tag">《我曾記得那男孩》</span>
+        <span class="work-tag">《以愛為營》</span>
+        <span class="work-tag">《樹下有片紅房子》</span>
+        <span class="work-tag">《念無雙》</span>
+        <span class="work-tag">《狙擊蝴蝶》</span>
+        <span class="work-tag">《熾夏》</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 問答欄 -->
+
+<section id="quiz">
+  <div class="quiz-inner">
+    <div class="section-title">
+      <div class="en">DANIEL QUIZ</div>
+      <h2>周柯宇知識問答</h2>
+      <p>來測試你對周柯宇的了解程度吧！共 20 題</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div style="text-align:center">
+      <button class="quiz-btn" onclick="checkQuiz()">提交答案</button>
+    </div>
+
+    <div id="quizResult"></div>
+  </div>
+</section>
+
+<!-- 抽卡欄 -->
+
+<section id="draw">
+  <div class="section-title">
+    <div class="en">RANDOM CARD DRAW</div>
+    <h2>隨機收藏卡</h2>
+    <p>每一次翻開，都可能遇見不一樣的周柯宇。</p>
+  </div>
+
+  <div class="draw-area">
+    <p class="draw-subtitle">準備好抽出你的專屬收藏卡了嗎？</p>
+
+    <div class="card-stage">
+      <div class="card" id="card">
+        <div class="card-front">
+          <div class="star">✦</div>
+          <h3>DANIEL ZHOU</h3>
+          <p>YOUR SPECIAL CARD</p>
+          <div style="font-size:30px">🎴</div>
+        </div>
+
+        <div class="card-back">
+          <img id="cardImage" src="" alt="收藏卡">
+          <div class="card-caption">
+            <span class="rarity" id="cardRarity">普通</span>
+            <h3 id="cardName">周柯宇</h3>
+            <p id="cardDescription">DANIEL ZHOU</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="draw-btn" onclick="drawCard()">✦ 開始抽卡 ✦</button>
+    <p id="drawMessage">點擊按鈕，抽出你的第一張收藏卡！</p>
+
+    <div class="collection">
+      <h3>MY COLLECTION</h3>
+      <p style="color:#77766e;font-size:13px">
+        已收藏 <span id="collectionCount">0</span> / 12 張
+      </p>
+
+      <div class="collection-grid" id="collectionGrid">
+        <div class="collection-empty">尚未獲得收藏卡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DANIEL ZHOU · MY COLLECTION
+  <p>FOR THE LOVE OF DANIEL</p>
+</footer>
+
+<script>
+
+// ===== 問答題目 =====
+
+const quizData = [
+  {
+    q:"周柯宇的生日是哪一天？",
+    a:["5月17日","6月17日","5月27日","7月17日"],
+    correct:0
+  },
+  {
+    q:"周柯宇的英文名字是？",
+    a:["Daniel Zhou","David Zhou","Dylan Zhou","Derek Zhou"],
+    correct:0
+  },
+  {
+    q:"周柯宇的粉絲名稱是？",
+    a:["宇宙","宇航員","星星","小宇宙"],
+    correct:1
+  },
+  {
+    q:"周柯宇參加的選秀節目是？",
+    a:["青春有你","偶像練習生","創造營2021","明日之子"],
+    correct:2
+  },
+  {
+    q:"周柯宇曾是以下哪個團體的成員？",
+    a:["NINE PERCENT","INTO1","UNIQ","R1SE"],
+    correct:1
+  },
+  {
+    q:"《我曾記得那男孩》中，周柯宇飾演誰？",
+    a:["易揚","李霧","章揚","宋叢"],
+    correct:2
+  },
+  {
+    q:"《以愛為營》中，周柯宇飾演誰？",
+    a:["易揚","章揚","千麟","周正"],
+    correct:0
+  },
+  {
+    q:"《樹下有片紅房子》中，周柯宇飾演誰？",
+    a:["李霧","宋叢","陸西驍","張行簡"],
+    correct:1
+  },
+  {
+    q:"《念無雙》中，周柯宇飾演誰？",
+    a:["千麟","易揚","周正","章揚"],
+    correct:0
+  },
+  {
+    q:"《狙擊蝴蝶》中，周柯宇飾演誰？",
+    a:["宋叢","陸西驍","李霧","千麟"],
+    correct:2
+  },
+  {
+    q:"《熾夏》中，周柯宇飾演誰？",
+    a:["陸西驍","張行簡","易揚","宋叢"],
+    correct:0
+  },
+  {
+    q:"《小城春色》中，周柯宇飾演誰？",
+    a:["章揚","周正","李霧","千麟"],
+    correct:1
+  },
+  {
+    q:"《金吾不禁》中，周柯宇飾演誰？",
+    a:["張行簡","宋叢","陸西驍","易揚"],
+    correct:0
+  },
+  {
+    q:"《一枕春華》中，周柯宇飾演誰？",
+    a:["周正","千麟","盛凜之","李霧"],
+    correct:2
+  },
+  {
+    q:"周柯宇的生日年份是？",
+    a:["2000年","2001年","2002年","2003年"],
+    correct:2
+  },
+  {
+    q:"周柯宇在《創造營2021》的最終排名是？",
+    a:["第5名","第8名","第10名","第12名"],
+    correct:2
+  },
+  {
+    q:"以下哪個節目是周柯宇參與過的綜藝？",
+    a:["開始推理吧","奔跑吧兄弟","乘風破浪","披荊斬棘"],
+    correct:0
+  },
+  {
+    q:"以下哪個節目也是周柯宇參與過的？",
+    a:["你好星期六","極限挑戰","天天向上","快樂大本營"],
+    correct:0
+  },
+  {
+    q:"周柯宇的音樂作品《OURS》發行於哪一年？",
+    a:["2022年","2023年","2024年","2025年"],
+    correct:3
+  },
+  {
+    q:"周柯宇曾參與的音樂作品名稱是？",
+    a:["R.O.T.Y","SAFE","DREAMER","MOONLIGHT"],
+    correct:0
+  }
+];
+
+const questionArea = document.getElementById("questions");
+
+quizData.forEach((item, index) => {
+  const div = document.createElement("div");
+  div.className = "question";
+
+  let html = `<h3>${index+1}. ${item.q}</h3>`;
+
+  item.a.forEach((option, i) => {
+    html += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}">
+        ${String.fromCharCode(65+i)}. ${option}
+      </label>
+    `;
+  });
+
+  div.innerHTML = html;
+  questionArea.appendChild(div);
+});
+
+function checkQuiz() {
+  let score = 0;
+  let detail = "";
+
+  quizData.forEach((item, index) => {
+    const selected = document.querySelector(
+      `input[name="q${index}"]:checked`
+    );
+
+    if (selected && Number(selected.value) === item.correct) {
+      score++;
+      detail += `<p class="correct">第 ${index+1} 題：答對了！</p>`;
+    } else {
+      detail += `
+        <p class="wrong">
+          第 ${index+1} 題：正確答案是
+          ${item.a[item.correct]}
+        </p>
+      `;
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+  result.style.display = "block";
+  result.innerHTML = `
+    <h2>你的得分：${score} / 20</h2>
+    <p>${score === 20 ? "太厲害了！你是真正的宇航員！" :
+      score >= 15 ? "非常棒！你很了解周柯宇！" :
+      score >= 10 ? "不錯喔！繼續認識他吧！" :
+      "再多認識周柯宇一點吧！"}</p>
+    <hr>
+    ${detail}
+  `;
+
+  result.scrollIntoView({behavior:"smooth"});
+}
+
+// ===== 隨機抽卡 =====
+
+const cards = [
+  {id:1, name:"珍藏時刻 01", desc:"DANIEL COLLECTION", image:"cards/card-1.jpg"},
+  {id:2, name:"珍藏時刻 02", desc:"DANIEL COLLECTION", image:"cards/card-2.jpg"},
+  {id:3, name:"珍藏時刻 03", desc:"DANIEL COLLECTION", image:"cards/card-3.jpg"},
+  {id:4, name:"珍藏時刻 04", desc:"DANIEL COLLECTION", image:"cards/card-4.jpg"},
+  {id:5, name:"珍藏時刻 05", desc:"DANIEL COLLECTION", image:"cards/card-5.jpg"},
+  {id:6, name:"珍藏時刻 06", desc:"DANIEL COLLECTION", image:"cards/card-6.jpg"},
+  {id:7, name:"珍藏時刻 07", desc:"DANIEL COLLECTION", image:"cards/card-7.jpg"},
+  {id:8, name:"珍藏時刻 08", desc:"DANIEL COLLECTION", image:"cards/card-8.jpg"},
+  {id:9, name:"珍藏時刻 09", desc:"DANIEL COLLECTION", image:"cards/card-9.jpg"},
+  {id:10, name:"珍藏時刻 10", desc:"DANIEL COLLECTION", image:"cards/card-10.jpg"},
+  {id:11, name:"珍藏時刻 11", desc:"DANIEL COLLECTION", image:"cards/card-11.jpg"},
+  {id:12, name:"珍藏時刻 12", desc:"DANIEL COLLECTION", image:"cards/card-12.jpg"}
+];
+
+let collection = JSON.parse(
+  localStorage.getItem("danielCollection") || "[]"
+);
+
+let currentCard = null;
+let drawing = false;
+
+function drawCard() {
+  if (drawing) return;
+
+  drawing = true;
+
+  const card = document.getElementById("card");
+  const message = document.getElementById("drawMessage");
+
+  card.classList.remove("flipped");
+  message.textContent = "正在抽取收藏卡……";
+
+  setTimeout(() => {
+
+    const random = Math.floor(Math.random() * cards.length);
+    currentCard = cards[random];
+
+    const rarityRoll = Math.random();
+    let rarity;
+
+    if (rarityRoll < 0.10) {
+      rarity = "SSR";
+    } else if (rarityRoll < 0.40) {
+      rarity = "稀有";
+    } else {
+      rarity = "普通";
+    }
+
+    document.getElementById("cardImage").src =
+      currentCard.image;
+
+    document.getElementById("cardName").textContent =
+      currentCard.name;
+
+    document.getElementById("cardDescription").textContent =
+      currentCard.desc;
+
+    const rarityElement = document.getElementById("cardRarity");
+    rarityElement.textContent = rarity;
+    rarityElement.className = "rarity " + rarity;
+
+    card.classList.add("flipped");
+
+    message.textContent =
+      `恭喜抽到 ${rarity} 收藏卡！`;
+
+    if (!collection.includes(currentCard.id)) {
+      collection.push(currentCard.id);
+      localStorage.setItem(
+        "danielCollection",
+        JSON.stringify(collection)
+      );
+    }
+
+    updateCollection();
+    drawing = false;
+
+  }, 350);
+}
+
+// ===== 收藏冊 =====
+
+function updateCollection() {
+  const grid = document.getElementById("collectionGrid");
+
+  document.getElementById("collectionCount").textContent =
+    collection.length;
+
+  if (collection.length === 0) {
+    grid.innerHTML =
+      '<div class="collection-empty">尚未獲得收藏卡</div>';
+    return;
+  }
+
+  grid.innerHTML = "";
+
+  collection.forEach(id => {
+    const item = cards.find(card => card.id === id);
+
+    const div = document.createElement("div");
+    div.className = "collection-item";
+
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.name;
+
+    const p = document.createElement("p");
+    p.textContent = item.name;
+
+    div.appendChild(img);
+    div.appendChild(p);
+    grid.appendChild(div);
+  });
+}
+
+updateCollection();
+
+</script>
+</body>
+</html>
+
