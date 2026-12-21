@@ -4,469 +4,480 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DANIEL ZHOU | 周柯宇</title>
+<title>DANIEL ZHOU｜周柯宇</title>
 
 <style>
 :root {
-  --green: #173b27;
-  --cream: #f4f0e6;
-  --gold: #c6a96b;
-  --light: #fffdf7;
-  --gray: #77766e;
+  --green: #304638;
+  --cream: #f5f1e8;
+  --gold: #b9a16e;
+  --gray: #8d8a80;
 }
 
 * {
   box-sizing: border-box;
-  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   background: var(--cream);
   color: var(--green);
-  font-family: "Noto Sans TC", sans-serif;
+  font-family: "Microsoft JhengHei", sans-serif;
 }
+
+/* 導覽列 */
 
 header {
   background: var(--green);
-  color: var(--cream);
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  color: white;
+  text-align: center;
+  padding: 20px 10px 16px;
+  border-radius: 0 0 25px 25px;
 }
 
 .logo {
   font-family: Georgia, serif;
-  font-size: 25px;
-  letter-spacing: 3px;
+  font-size: 27px;
+  letter-spacing: 6px;
+  margin-bottom: 20px;
 }
 
 nav {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 28px;
 }
 
-nav a {
-  color: var(--cream);
-  text-decoration: none;
-  font-size: 14px;
+nav button {
+  border: none;
+  background: none;
+  color: white;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
 
-nav a:hover {
-  color: var(--gold);
+nav button:hover,
+nav button.selected {
+  color: #d6bd8c;
 }
 
-.hero {
-  text-align: center;
-  padding: 90px 20px;
+/* 頁面切換 */
+
+.view {
+  display: none;
+  min-height: calc(100vh - 110px);
+}
+
+.view.active {
+  display: flex;
+}
+
+/* =====================
+   介紹]區
+===================== */
+
+#slidesView {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.book {
+  width: min(98vw, 1500px);
+  height: min(78vh, calc(98vw * 768 / 1366));
+  min-height: 200px;
+  position: relative;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 12px 35px #0002;
+  perspective: 1600px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide.flip-next {
+  animation: flipNext .55s ease;
+}
+
+.slide.flip-prev {
+  animation: flipPrev .55s ease;
+}
+
+@keyframes flipNext {
+  0% { transform: rotateY(0); opacity: 1; }
+  50% { transform: rotateY(-85deg); opacity: .2; }
+  100% { transform: rotateY(0); opacity: 1; }
+}
+
+@keyframes flipPrev {
+  0% { transform: rotateY(0); opacity: 1; }
+  50% { transform: rotateY(85deg); opacity: .2; }
+  100% { transform: rotateY(0); opacity: 1; }
+}
+
+.slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.control-btn {
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  padding: 10px 25px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.control-btn:hover {
   background: var(--green);
-  color: var(--cream);
-  border-top: 1px solid #ffffff30;
+  color: white;
 }
 
-.hero .small {
-  letter-spacing: 5px;
-  color: var(--gold);
-  font-size: 12px;
-}
-
-.hero h1 {
+#pageNumber {
   font-family: Georgia, serif;
-  font-size: clamp(38px, 8vw, 75px);
-  letter-spacing: 5px;
-  margin: 20px 0;
-}
-
-.hero p {
-  color: #e3dfd2;
   letter-spacing: 2px;
 }
 
-.hero a {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 12px 30px;
-  border: 1px solid var(--gold);
-  color: var(--cream);
-  text-decoration: none;
-}
-
-section {
-  padding: 75px 8%;
-  max-width: 1200px;
-  margin: auto;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-title .en {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  letter-spacing: 4px;
-  font-size: 13px;
-}
-
-.section-title h2 {
-  font-size: 30px;
-  margin: 10px 0;
-}
-
-.section-title p {
-  color: var(--gray);
-  font-size: 14px;
-}
-
-/* 介紹區 */
-
-.profile {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.profile-image {
-  min-height: 390px;
-  background: #e5dfcf;
+.dots {
   display: flex;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9c2b4;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--green);
+}
+
+/* =====================
+   問答區
+===================== */
+
+#quizView {
+  align-items: center;
   justify-content: center;
-  align-items: center;
+  padding: 35px 15px;
+}
+
+.quiz-box {
+  width: min(680px, 95%);
+  background: #fffdf8;
+  padding: 35px;
+  box-shadow: 0 8px 28px #0000000c;
+}
+
+.quiz-heading {
   text-align: center;
-  color: var(--gray);
-  padding: 20px;
+  margin-bottom: 28px;
 }
 
-.profile-image img {
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-}
-
-.profile-info h3 {
-  font-family: Georgia, serif;
-  font-size: 35px;
-  margin: 0 0 20px;
-}
-
-.profile-info p {
-  line-height: 2;
-  color: #55584e;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.info-item {
-  border-bottom: 1px solid #d4cdbb;
-  padding: 12px 0;
-}
-
-.info-item span {
-  display: block;
-  color: var(--gray);
-  font-size: 12px;
-  margin-bottom: 6px;
-}
-
-.info-item strong {
-  font-size: 15px;
-}
-
-.work-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 25px;
-}
-
-.work-tag {
-  border: 1px solid #b9b19d;
-  padding: 8px 13px;
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
   font-size: 13px;
+  margin-bottom: 13px;
 }
 
-/* 問答區 */
-
-#quiz {
-  background: #eae5d8;
-  max-width: none;
+.quiz-heading h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
 }
 
-.quiz-inner {
-  max-width: 850px;
-  margin: auto;
+.quiz-heading p {
+  color: var(--gray);
+}
+
+.progress {
+  height: 5px;
+  background: #e9e5dc;
+  margin-bottom: 25px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: .3s;
+}
+
+.question-number {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin-bottom: 12px;
 }
 
 .question {
-  background: var(--light);
-  padding: 25px;
-  margin-bottom: 18px;
-  border-left: 3px solid var(--gold);
-}
-
-.question h3 {
-  font-size: 16px;
+  font-size: 19px;
   line-height: 1.7;
+  margin-bottom: 22px;
 }
 
-.question label {
-  display: block;
-  padding: 11px 14px;
-  margin-top: 8px;
-  background: #f4f0e6;
+.answers {
+  display: grid;
+  gap: 11px;
+}
+
+.answer {
+  padding: 14px;
+  border: 1px solid #ded8ca;
+  background: #f8f6f0;
+  color: var(--green);
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
   cursor: pointer;
-  transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--green);
+}
+
+.answer.correct {
+  background: #e3eee4;
+  border-color: #66836d;
+}
+
+.answer.wrong {
+  background: #f5e6e2;
+  border-color: #bd8275;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.feedback {
+  min-height: 28px;
+  margin-top: 16px;
   font-size: 14px;
 }
 
-.question label:hover {
-  background: #e5dfcf;
+.quiz-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--gray);
+  font-size: 14px;
 }
 
-.question input {
-  margin-right: 10px;
-  accent-color: var(--green);
-}
-
-.quiz-btn, .draw-btn {
+.primary-btn {
   background: var(--green);
   color: white;
   border: none;
-  padding: 14px 35px;
-  font-size: 15px;
+  padding: 12px 25px;
   cursor: pointer;
-  letter-spacing: 2px;
-  transition: .2s;
+  font-family: inherit;
 }
 
-.quiz-btn:hover, .draw-btn:hover {
-  background: #315d40;
+.primary-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
 }
 
-#quizResult {
-  margin-top: 25px;
-  background: var(--light);
-  padding: 25px;
-  line-height: 2;
-  display: none;
-}
-
-.correct {
-  color: #287344;
-}
-
-.wrong {
-  color: #b04b3d;
-}
-
-/* 抽卡區 */
-
-.draw-area {
+.result {
   text-align: center;
+  padding: 25px 0;
+}
+
+.result strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 55px;
+  margin: 20px;
+}
+
+/* =====================
+   抽卡區
+===================== */
+
+#drawView {
+  align-items: center;
+  justify-content: center;
+  padding: 45px 15px;
+}
+
+.draw-content {
+  width: min(650px, 95%);
+  text-align: center;
+}
+
+.draw-content h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 12px;
 }
 
 .draw-subtitle {
   color: var(--gray);
-  margin-bottom: 35px;
+  font-size: 17px;
+  margin-bottom: 30px;
 }
 
-.card-stage {
-  width: min(280px, 85vw);
-  height: 390px;
-  margin: 0 auto 25px;
-  perspective: 1000px;
-}
+/* 直式小卡 */
 
 .card {
+  width: min(280px, 72vw);
+  aspect-ratio: 2 / 3;
+  margin: 0 auto 22px;
+  padding: 8px;
+  background: #fffdf8;
+  border: 2px solid #c8b783;
+  box-shadow: 0 12px 35px #0002;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-inner {
   width: 100%;
   height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform .8s;
-}
-
-.card.flipped {
-  transform: rotateY(180deg);
-}
-
-.card-front, .card-back {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border-radius: 12px;
+  background: #eeeae1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
-.card-front {
-  background: var(--green);
-  border: 5px solid var(--gold);
-  color: var(--cream);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-}
-
-.card-front .star {
-  font-size: 55px;
-  color: var(--gold);
-}
-
-.card-front h3 {
-  font-family: Georgia, serif;
-  letter-spacing: 4px;
-}
-
-.card-back {
-  transform: rotateY(180deg);
-  background: white;
-  border: 5px solid var(--gold);
-}
-
-.card-back img {
+.card-inner img {
   width: 100%;
-  height: 305px;
+  height: 100%;
   object-fit: cover;
-  background: #e5dfcf;
+  display: none;
 }
 
-.card-caption {
-  padding: 12px;
-  color: var(--green);
-}
-
-.card-caption h3 {
-  margin: 0 0 5px;
-  font-size: 17px;
-}
-
-.card-caption p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--gray);
+.card-placeholder {
+  color: #a49b8a;
+  line-height: 2;
+  padding: 15px;
+  font-size: 15px;
 }
 
 .rarity {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  margin-bottom: 8px;
-  background: #e8e5dd;
-}
-
-.rarity.SSR {
-  background: #f4df9c;
-  color: #815b00;
+  padding: 8px 25px;
+  margin-bottom: 20px;
+  background: #e8e3d8;
+  color: #756c5d;
+  letter-spacing: 3px;
+  min-width: 125px;
 }
 
 .rarity.稀有 {
-  background: #dce8f7;
-  color: #345b91;
+  background: #dce9e9;
+  color: #426b78;
+}
+
+.rarity.SSR {
+  background: #f5e5bd;
+  color: #9a6a1d;
 }
 
 .draw-btn {
-  margin: 10px;
+  display: block;
+  margin: 0 auto;
+  padding: 15px 55px;
+  background: var(--green);
+  color: white;
+  border: none;
+  font-size: 17px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: inherit;
 }
 
-#drawMessage {
-  color: var(--gray);
-  min-height: 25px;
-  font-size: 14px;
+.draw-btn:hover {
+  background: #49634f;
 }
 
 .collection {
-  margin-top: 65px;
+  margin-top: 28px;
+  color: var(--gray);
+  font-size: 16px;
 }
 
-.collection h3 {
-  font-size: 22px;
-  text-align: center;
-}
-
-.collection-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-top: 25px;
+.collection-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
 }
 
 .collection-item {
-  background: white;
-  padding: 8px;
-  text-align: center;
-  border: 1px solid #ddd5c2;
-}
-
-.collection-item img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  background: #e5dfcf;
-}
-
-.collection-item p {
+  border: 1px solid #d4cbb9;
+  padding: 7px 12px;
   font-size: 12px;
-  margin: 8px 0 3px;
+  color: #777064;
 }
 
-.collection-empty {
-  grid-column: 1 / -1;
-  color: var(--gray);
-  text-align: center;
-  padding: 25px;
-}
+/* 手機版 */
 
-footer {
-  background: var(--green);
-  color: var(--cream);
-  text-align: center;
-  padding: 35px 15px;
-  font-family: Georgia, serif;
-  letter-spacing: 2px;
-  font-size: 13px;
-}
-
-@media(max-width: 700px) {
+@media (max-width: 600px) {
   header {
-    justify-content: center;
+    padding: 20px 8px 18px;
+  }
+
+  .logo {
+    font-size: 23px;
   }
 
   nav {
-    justify-content: center;
-    gap: 13px;
+    gap: 20px;
   }
 
-  .profile {
-    grid-template-columns: 1fr;
+  nav button {
+    font-size: 14px;
   }
 
-  .profile-image img {
-    height: 350px;
+  .book {
+    width: 98vw;
+    height: calc(98vw * 768 / 1366);
   }
 
-  section {
-    padding: 55px 6%;
+  .quiz-box {
+    padding: 23px 18px;
   }
 
-  .collection-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .question {
+    font-size: 17px;
   }
 
-  .info-grid {
-    grid-template-columns: 1fr 1fr;
+  .draw-content {
+    padding-top: 10px;
   }
 }
 </style>
@@ -477,437 +488,444 @@ footer {
 <header>
   <div class="logo">DANIEL ZHOU</div>
   <nav>
-    <a href="#about">INTRODUCTION</a>
-    <a href="#quiz">QUIZ</a>
-    <a href="#draw">CARD DRAW</a>
+    <button class="selected" onclick="showView('slidesView',this)">介紹</button>
+    <button onclick="showView('quizView',this)">知識問答</button>
+    <button onclick="showView('drawView',this)">隨機抽卡</button>
   </nav>
 </header>
 
-<div class="hero">
-  <div class="small">A FAN COLLECTION WEBSITE</div>
-  <h1>ZHOU KEYU</h1>
-  <p>周柯宇 · 演員 · 歌手 · INTO1</p>
-  <a href="#about">EXPLORE MORE</a>
-</div>
+<!-- 介紹 -->
 
-<!-- 介紹欄 -->
+<section id="slidesView" class="view active">
 
-<section id="about">
-  <div class="section-title">
-    <div class="en">INTRODUCTION</div>
-    <h2>人物介紹</h2>
-    <p>認識周柯宇的更多故事</p>
+  <div class="book">
+    <div class="slide active"><img src="1.png" alt="簡報第1頁"></div>
+    <div class="slide"><img src="2.png" alt="簡報第2頁"></div>
+    <div class="slide"><img src="3.png" alt="簡報第3頁"></div>
+    <div class="slide"><img src="4.png" alt="簡報第4頁"></div>
+    <div class="slide"><img src="5.png" alt="簡報第5頁"></div>
+    <div class="slide"><img src="6.png" alt="簡報第6頁"></div>
+    <div class="slide"><img src="7.png" alt="簡報第7頁"></div>
+    <div class="slide"><img src="8.png" alt="簡報第8頁"></div>
   </div>
 
-  <div class="profile">
-    <div class="profile-image">
-      <!-- 可自行替換成介紹照片 -->
-      <img src="cards/card-1.jpg"
-           alt="周柯宇"
-           onerror="this.style.display='none'; this.parentElement.innerText='在 cards 資料夾放入 card-1.jpg 作為介紹照片';">
-    </div>
-
-    <div class="profile-info">
-      <h3>Daniel Zhou</h3>
-      <p>
-        周柯宇，2002年5月17日出生，
-        中國內地男演員、歌手。
-        曾參加選秀節目《創造營2021》，
-        並以 INTO1 成員身分展開團體活動。
-        此後持續參與影視作品與音樂活動。
-      </p>
-
-      <div class="info-grid">
-        <div class="info-item">
-          <span>中文姓名</span>
-          <strong>周柯宇</strong>
-        </div>
-        <div class="info-item">
-          <span>英文姓名</span>
-          <strong>Daniel Zhou</strong>
-        </div>
-        <div class="info-item">
-          <span>生日</span>
-          <strong>2002.05.17</strong>
-        </div>
-        <div class="info-item">
-          <span>粉絲名稱</span>
-          <strong>宇航員</strong>
-        </div>
-      </div>
-
-      <h4>代表影視作品</h4>
-      <div class="work-list">
-        <span class="work-tag">《我曾記得那男孩》</span>
-        <span class="work-tag">《以愛為營》</span>
-        <span class="work-tag">《樹下有片紅房子》</span>
-        <span class="work-tag">《念無雙》</span>
-        <span class="work-tag">《狙擊蝴蝶》</span>
-        <span class="work-tag">《熾夏》</span>
-      </div>
-    </div>
+  <div class="slide-controls">
+    <button class="control-btn" onclick="changeSlide(-1)">上一頁</button>
+    <span id="pageNumber">01 / 08</span>
+    <button class="control-btn" onclick="changeSlide(1)">下一頁</button>
   </div>
+
+  <div class="dots" id="dots"></div>
 </section>
 
-<!-- 問答欄 -->
+<!-- 知識問答 -->
 
-<section id="quiz">
-  <div class="quiz-inner">
-    <div class="section-title">
-      <div class="en">DANIEL QUIZ</div>
+<section id="quizView" class="view">
+  <div class="quiz-box">
+
+    <div class="quiz-heading">
+      <div class="eyebrow">QUIZ TIME</div>
       <h2>周柯宇知識問答</h2>
-      <p>來測試你對周柯宇的了解程度吧！共 20 題</p>
+      <p>測試你對周柯宇的了解程度</p>
     </div>
 
-    <div id="questions"></div>
-
-    <div style="text-align:center">
-      <button class="quiz-btn" onclick="checkQuiz()">提交答案</button>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <div id="quizResult"></div>
-  </div>
-</section>
+    <div id="quizArea">
+      <div class="question-number" id="questionNumber"></div>
+      <div class="question" id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
 
-<!-- 抽卡欄 -->
-
-<section id="draw">
-  <div class="section-title">
-    <div class="en">RANDOM CARD DRAW</div>
-    <h2>隨機收藏卡</h2>
-    <p>每一次翻開，都可能遇見不一樣的周柯宇。</p>
-  </div>
-
-  <div class="draw-area">
-    <p class="draw-subtitle">準備好抽出你的專屬收藏卡了嗎？</p>
-
-    <div class="card-stage">
-      <div class="card" id="card">
-        <div class="card-front">
-          <div class="star">✦</div>
-          <h3>DANIEL ZHOU</h3>
-          <p>YOUR SPECIAL CARD</p>
-          <div style="font-size:30px">🎴</div>
-        </div>
-
-        <div class="card-back">
-          <img id="cardImage" src="" alt="收藏卡">
-          <div class="card-caption">
-            <span class="rarity" id="cardRarity">普通</span>
-            <h3 id="cardName">周柯宇</h3>
-            <p id="cardDescription">DANIEL ZHOU</p>
-          </div>
-        </div>
+      <div class="quiz-bottom">
+        <span id="scoreText">目前答對 0 題</span>
+        <button class="primary-btn" id="nextBtn"
+          onclick="nextQuestion()" disabled>下一題</button>
       </div>
     </div>
 
-    <button class="draw-btn" onclick="drawCard()">✦ 開始抽卡 ✦</button>
-    <p id="drawMessage">點擊按鈕，抽出你的第一張收藏卡！</p>
-
-    <div class="collection">
-      <h3>MY COLLECTION</h3>
-      <p style="color:#77766e;font-size:13px">
-        已收藏 <span id="collectionCount">0</span> / 12 張
-      </p>
-
-      <div class="collection-grid" id="collectionGrid">
-        <div class="collection-empty">尚未獲得收藏卡</div>
-      </div>
-    </div>
+    <div class="result" id="result" style="display:none"></div>
   </div>
 </section>
 
-<footer>
-  DANIEL ZHOU · MY COLLECTION
-  <p>FOR THE LOVE OF DANIEL</p>
-</footer>
+<!-- 隨機抽卡 -->
+
+<section id="drawView" class="view">
+  <div class="draw-content">
+
+    <div class="eyebrow">RANDOM DRAW</div>
+    <h2>周柯宇限定抽卡</h2>
+    <p class="draw-subtitle">抽取你的專屬收藏小卡</p>
+
+    <div class="card">
+      <div class="card-inner" id="cardInner">
+        <div class="card-placeholder" id="cardPlaceholder">
+          尚未抽卡<br>
+          <small>等待你的第一張小卡</small>
+        </div>
+        <img id="cardImage" src="" alt="周柯宇收藏小卡">
+      </div>
+    </div>
+
+    <div class="rarity" id="rarity">尚未抽卡</div>
+
+    <button class="draw-btn" onclick="drawCard()">開始抽卡</button>
+
+    <div class="collection" id="collection">
+      已收藏 0 / 8 張
+    </div>
+
+    <div class="collection-list" id="collectionList"></div>
+  </div>
+</section>
 
 <script>
 
-// ===== 問答題目 =====
+/* 頁面切換 */
 
-const quizData = [
+function showView(id, button) {
+  document.querySelectorAll(".view").forEach(v => {
+    v.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.remove("selected");
+  });
+
+  if (button) button.classList.add("selected");
+}
+
+/* 簡報翻頁 */
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.getElementById("dots");
+
+slides.forEach((slide, index) => {
+  const dot = document.createElement("div");
+  dot.className = "dot" + (index === 0 ? " active" : "");
+  dot.onclick = () => goToSlide(index);
+  dots.appendChild(dot);
+});
+
+function updateSlides(direction) {
+  slides.forEach((slide, index) => {
+    slide.classList.remove("active", "flip-next", "flip-prev");
+
+    if (index === currentSlide) {
+      slide.classList.add("active");
+      slide.classList.add(direction === "next" ? "flip-next" : "flip-prev");
+    }
+  });
+
+  document.querySelectorAll(".dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSlide);
+  });
+
+  document.getElementById("pageNumber").textContent =
+    String(currentSlide + 1).padStart(2, "0") + " / 08";
+}
+
+function changeSlide(direction) {
+  currentSlide += direction;
+
+  if (currentSlide < 0) currentSlide = 7;
+  if (currentSlide > 7) currentSlide = 0;
+
+  updateSlides(direction === 1 ? "next" : "prev");
+}
+
+function goToSlide(index) {
+  const direction = index > currentSlide ? "next" : "prev";
+  currentSlide = index;
+  updateSlides(direction);
+}
+
+document.addEventListener("keydown", event => {
+  if (!document.getElementById("slidesView").classList.contains("active")) return;
+  if (event.key === "ArrowRight") changeSlide(1);
+  if (event.key === "ArrowLeft") changeSlide(-1);
+});
+
+/* 20 題問答 */
+
+const questions = [
   {
-    q:"周柯宇的生日是哪一天？",
-    a:["5月17日","6月17日","5月27日","7月17日"],
-    correct:0
+    q: "周柯宇的生日是哪一天？",
+    a: ["5月17日", "5月7日", "7月17日", "6月17日"],
+    correct: 0
   },
   {
-    q:"周柯宇的英文名字是？",
-    a:["Daniel Zhou","David Zhou","Dylan Zhou","Derek Zhou"],
-    correct:0
+    q: "周柯宇的英文名字是？",
+    a: ["Daniel Zhou", "David Zhou", "Dylan Zhou", "Dennis Zhou"],
+    correct: 0
   },
   {
-    q:"周柯宇的粉絲名稱是？",
-    a:["宇宙","宇航員","星星","小宇宙"],
-    correct:1
+    q: "周柯宇的粉絲名稱是？",
+    a: ["小宇宙", "宇航員", "星星", "柯基"],
+    correct: 1
   },
   {
-    q:"周柯宇參加的選秀節目是？",
-    a:["青春有你","偶像練習生","創造營2021","明日之子"],
-    correct:2
+    q: "周柯宇出生於哪一年？",
+    a: ["2000年", "2001年", "2002年", "2003年"],
+    correct: 2
   },
   {
-    q:"周柯宇曾是以下哪個團體的成員？",
-    a:["NINE PERCENT","INTO1","UNIQ","R1SE"],
-    correct:1
+    q: "周柯宇參加的選秀節目是？",
+    a: ["青春有你", "創造營2021", "偶像練習生", "明日之子"],
+    correct: 1
   },
   {
-    q:"《我曾記得那男孩》中，周柯宇飾演誰？",
-    a:["易揚","李霧","章揚","宋叢"],
-    correct:2
+    q: "周柯宇曾是以下哪個團體的成員？",
+    a: ["NINE PERCENT", "R1SE", "INTO1", "百分九"],
+    correct: 2
   },
   {
-    q:"《以愛為營》中，周柯宇飾演誰？",
-    a:["易揚","章揚","千麟","周正"],
-    correct:0
+    q: "周柯宇在《我曾記得那男孩》中飾演？",
+    a: ["章揚", "易揚", "宋叢", "李霧"],
+    correct: 0
   },
   {
-    q:"《樹下有片紅房子》中，周柯宇飾演誰？",
-    a:["李霧","宋叢","陸西驍","張行簡"],
-    correct:1
+    q: "周柯宇在《以愛為營》中飾演？",
+    a: ["章揚", "易揚", "陸西驍", "千麟"],
+    correct: 1
   },
   {
-    q:"《念無雙》中，周柯宇飾演誰？",
-    a:["千麟","易揚","周正","章揚"],
-    correct:0
+    q: "《樹下有片紅房子》中的角色是？",
+    a: ["宋叢", "張行簡", "盛凜之", "周正"],
+    correct: 0
   },
   {
-    q:"《狙擊蝴蝶》中，周柯宇飾演誰？",
-    a:["宋叢","陸西驍","李霧","千麟"],
-    correct:2
+    q: "《念無雙》中的角色是？",
+    a: ["李霧", "千麟", "易揚", "章揚"],
+    correct: 1
   },
   {
-    q:"《熾夏》中，周柯宇飾演誰？",
-    a:["陸西驍","張行簡","易揚","宋叢"],
-    correct:0
+    q: "《狙擊蝴蝶》中的角色是？",
+    a: ["周正", "宋叢", "李霧", "千麟"],
+    correct: 2
   },
   {
-    q:"《小城春色》中，周柯宇飾演誰？",
-    a:["章揚","周正","李霧","千麟"],
-    correct:1
+    q: "周柯宇在《創造營2021》的最終排名是？",
+    a: ["第八名", "第九名", "第十名", "第十一名"],
+    correct: 2
   },
   {
-    q:"《金吾不禁》中，周柯宇飾演誰？",
-    a:["張行簡","宋叢","陸西驍","易揚"],
-    correct:0
+    q: "周柯宇曾參與以下哪個節目？",
+    a: ["開始推理吧", "奔跑吧", "極限挑戰", "嚮往的生活"],
+    correct: 0
   },
   {
-    q:"《一枕春華》中，周柯宇飾演誰？",
-    a:["周正","千麟","盛凜之","李霧"],
-    correct:2
+    q: "以下哪個節目是周柯宇參與過的？",
+    a: ["你好星期六", "天天向上", "快樂大本營", "王牌對王牌"],
+    correct: 0
   },
   {
-    q:"周柯宇的生日年份是？",
-    a:["2000年","2001年","2002年","2003年"],
-    correct:2
+    q: "周柯宇的生日月份是？",
+    a: ["3月", "5月", "8月", "10月"],
+    correct: 1
   },
   {
-    q:"周柯宇在《創造營2021》的最終排名是？",
-    a:["第5名","第8名","第10名","第12名"],
-    correct:2
+    q: "周柯宇的生日日期是幾號？",
+    a: ["7日", "15日", "17日", "27日"],
+    correct: 2
   },
   {
-    q:"以下哪個節目是周柯宇參與過的綜藝？",
-    a:["開始推理吧","奔跑吧兄弟","乘風破浪","披荊斬棘"],
-    correct:0
+    q: "周柯宇參加《創造營》是哪一年？",
+    a: ["2019年", "2020年", "2021年", "2022年"],
+    correct: 2
   },
   {
-    q:"以下哪個節目也是周柯宇參與過的？",
-    a:["你好星期六","極限挑戰","天天向上","快樂大本營"],
-    correct:0
+    q: "周柯宇的演藝身分包含？",
+    a: ["演員、歌手", "主持人、導演", "舞者、模特", "配音員、作家"],
+    correct: 0
   },
   {
-    q:"周柯宇的音樂作品《OURS》發行於哪一年？",
-    a:["2022年","2023年","2024年","2025年"],
-    correct:3
+    q: "以下哪部作品是周柯宇參演的？",
+    a: ["《以愛為營》", "《偷偷藏不住》", "《長相思》", "《蒼蘭訣》"],
+    correct: 0
   },
   {
-    q:"周柯宇曾參與的音樂作品名稱是？",
-    a:["R.O.T.Y","SAFE","DREAMER","MOONLIGHT"],
-    correct:0
+    q: "周柯宇的中文姓名是？",
+    a: ["周柯宇", "周柯雨", "周可宇", "周珂宇"],
+    correct: 0
   }
 ];
 
-const questionArea = document.getElementById("questions");
+let questionIndex = 0;
+let score = 0;
+let answered = false;
 
-quizData.forEach((item, index) => {
-  const div = document.createElement("div");
-  div.className = "question";
+function renderQuestion() {
+  answered = false;
 
-  let html = `<h3>${index+1}. ${item.q}</h3>`;
+  const q = questions[questionIndex];
 
-  item.a.forEach((option, i) => {
-    html += `
-      <label>
-        <input type="radio" name="q${index}" value="${i}">
-        ${String.fromCharCode(65+i)}. ${option}
-      </label>
-    `;
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + String(questionIndex + 1).padStart(2, "0") +
+    " / " + questions.length;
+
+  document.getElementById("questionText").textContent = q.q;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("scoreText").textContent =
+    "目前答對 " + score + " 題";
+
+  document.getElementById("progressBar").style.width =
+    (questionIndex / questions.length * 100) + "%";
+
+  document.getElementById("nextBtn").disabled = true;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = String.fromCharCode(65 + index) + ". " + answer;
+    button.onclick = () => chooseAnswer(index, button);
+    answers.appendChild(button);
   });
-
-  div.innerHTML = html;
-  questionArea.appendChild(div);
-});
-
-function checkQuiz() {
-  let score = 0;
-  let detail = "";
-
-  quizData.forEach((item, index) => {
-    const selected = document.querySelector(
-      `input[name="q${index}"]:checked`
-    );
-
-    if (selected && Number(selected.value) === item.correct) {
-      score++;
-      detail += `<p class="correct">第 ${index+1} 題：答對了！</p>`;
-    } else {
-      detail += `
-        <p class="wrong">
-          第 ${index+1} 題：正確答案是
-          ${item.a[item.correct]}
-        </p>
-      `;
-    }
-  });
-
-  const result = document.getElementById("quizResult");
-  result.style.display = "block";
-  result.innerHTML = `
-    <h2>你的得分：${score} / 20</h2>
-    <p>${score === 20 ? "太厲害了！你是真正的宇航員！" :
-      score >= 15 ? "非常棒！你很了解周柯宇！" :
-      score >= 10 ? "不錯喔！繼續認識他吧！" :
-      "再多認識周柯宇一點吧！"}</p>
-    <hr>
-    ${detail}
-  `;
-
-  result.scrollIntoView({behavior:"smooth"});
 }
 
-// ===== 隨機抽卡 =====
+function chooseAnswer(index, selectedButton) {
+  if (answered) return;
+  answered = true;
 
-const cards = [
-  {id:1, name:"珍藏時刻 01", desc:"DANIEL COLLECTION", image:"cards/card-1.jpg"},
-  {id:2, name:"珍藏時刻 02", desc:"DANIEL COLLECTION", image:"cards/card-2.jpg"},
-  {id:3, name:"珍藏時刻 03", desc:"DANIEL COLLECTION", image:"cards/card-3.jpg"},
-  {id:4, name:"珍藏時刻 04", desc:"DANIEL COLLECTION", image:"cards/card-4.jpg"},
-  {id:5, name:"珍藏時刻 05", desc:"DANIEL COLLECTION", image:"cards/card-5.jpg"},
-  {id:6, name:"珍藏時刻 06", desc:"DANIEL COLLECTION", image:"cards/card-6.jpg"},
-  {id:7, name:"珍藏時刻 07", desc:"DANIEL COLLECTION", image:"cards/card-7.jpg"},
-  {id:8, name:"珍藏時刻 08", desc:"DANIEL COLLECTION", image:"cards/card-8.jpg"},
-  {id:9, name:"珍藏時刻 09", desc:"DANIEL COLLECTION", image:"cards/card-9.jpg"},
-  {id:10, name:"珍藏時刻 10", desc:"DANIEL COLLECTION", image:"cards/card-10.jpg"},
-  {id:11, name:"珍藏時刻 11", desc:"DANIEL COLLECTION", image:"cards/card-11.jpg"},
-  {id:12, name:"珍藏時刻 12", desc:"DANIEL COLLECTION", image:"cards/card-12.jpg"}
-];
+  const q = questions[questionIndex];
+  const allAnswers = document.querySelectorAll(".answer");
 
-let collection = JSON.parse(
-  localStorage.getItem("danielCollection") || "[]"
-);
+  allAnswers.forEach((button, i) => {
+    button.disabled = true;
 
-let currentCard = null;
-let drawing = false;
-
-function drawCard() {
-  if (drawing) return;
-
-  drawing = true;
-
-  const card = document.getElementById("card");
-  const message = document.getElementById("drawMessage");
-
-  card.classList.remove("flipped");
-  message.textContent = "正在抽取收藏卡……";
-
-  setTimeout(() => {
-
-    const random = Math.floor(Math.random() * cards.length);
-    currentCard = cards[random];
-
-    const rarityRoll = Math.random();
-    let rarity;
-
-    if (rarityRoll < 0.10) {
-      rarity = "SSR";
-    } else if (rarityRoll < 0.40) {
-      rarity = "稀有";
-    } else {
-      rarity = "普通";
+    if (i === q.correct) {
+      button.classList.add("correct");
     }
+  });
 
-    document.getElementById("cardImage").src =
-      currentCard.image;
+  if (index === q.correct) {
+    score++;
+    document.getElementById("feedback").textContent = "答對了！🎉";
+  } else {
+    selectedButton.classList.add("wrong");
+    document.getElementById("feedback").textContent =
+      "答錯了，正確答案是：" + q.a[q.correct];
+  }
 
-    document.getElementById("cardName").textContent =
-      currentCard.name;
+  document.getElementById("scoreText").textContent =
+    "目前答對 " + score + " 題";
 
-    document.getElementById("cardDescription").textContent =
-      currentCard.desc;
-
-    const rarityElement = document.getElementById("cardRarity");
-    rarityElement.textContent = rarity;
-    rarityElement.className = "rarity " + rarity;
-
-    card.classList.add("flipped");
-
-    message.textContent =
-      `恭喜抽到 ${rarity} 收藏卡！`;
-
-    if (!collection.includes(currentCard.id)) {
-      collection.push(currentCard.id);
-      localStorage.setItem(
-        "danielCollection",
-        JSON.stringify(collection)
-      );
-    }
-
-    updateCollection();
-    drawing = false;
-
-  }, 350);
+  document.getElementById("nextBtn").disabled = false;
+  document.getElementById("nextBtn").textContent =
+    questionIndex === questions.length - 1 ? "查看結果" : "下一題";
 }
 
-// ===== 收藏冊 =====
+function nextQuestion() {
+  if (!answered) return;
 
-function updateCollection() {
-  const grid = document.getElementById("collectionGrid");
+  questionIndex++;
 
-  document.getElementById("collectionCount").textContent =
-    collection.length;
+  if (questionIndex >= questions.length) {
+    document.getElementById("quizArea").style.display = "none";
 
-  if (collection.length === 0) {
-    grid.innerHTML =
-      '<div class="collection-empty">尚未獲得收藏卡</div>';
+    const result = document.getElementById("result");
+    result.style.display = "block";
+
+    result.innerHTML =
+      "<h2>問答完成！</h2>" +
+      "<strong>" + score + " / 20</strong>" +
+      "<p>你對周柯宇的了解程度如何呢？</p><br>" +
+      "<button class='primary-btn' onclick='restartQuiz()'>重新挑戰</button>";
+
+    document.getElementById("progressBar").style.width = "100%";
     return;
   }
 
-  grid.innerHTML = "";
-
-  collection.forEach(id => {
-    const item = cards.find(card => card.id === id);
-
-    const div = document.createElement("div");
-    div.className = "collection-item";
-
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.name;
-
-    const p = document.createElement("p");
-    p.textContent = item.name;
-
-    div.appendChild(img);
-    div.appendChild(p);
-    grid.appendChild(div);
-  });
+  renderQuestion();
 }
 
-updateCollection();
+function restartQuiz() {
+  questionIndex = 0;
+  score = 0;
+
+  document.getElementById("quizArea").style.display = "block";
+  document.getElementById("result").style.display = "none";
+
+  renderQuestion();
+}
+
+renderQuestion();
+
+/* 隨機抽卡 */
+
+const cardFiles = [
+  "cards/card-1.jpg",
+  "cards/card-2.jpg",
+  "cards/card-3.jpg",
+  "cards/card-4.jpg",
+  "cards/card-5.jpg",
+  "cards/card-6.jpg",
+  "cards/card-7.jpg",
+  "cards/card-8.jpg"
+];
+
+let collected = [];
+
+function drawCard() {
+  const index = Math.floor(Math.random() * cardFiles.length);
+  const random = Math.random();
+
+  let rarity = "普通";
+
+  if (random < 0.12) {
+    rarity = "SSR";
+  } else if (random < 0.42) {
+    rarity = "稀有";
+  }
+
+  const image = document.getElementById("cardImage");
+  const placeholder = document.getElementById("cardPlaceholder");
+
+  image.style.display = "block";
+  image.src = cardFiles[index];
+
+  image.onerror = function() {
+    image.style.display = "none";
+    placeholder.innerHTML =
+      "小卡照片尚未放入<br><small>之後會在這裡顯示第 " +
+      (index + 1) + " 張小卡</small>";
+    placeholder.style.display = "block";
+  };
+
+  image.onload = function() {
+    placeholder.style.display = "none";
+  };
+
+  placeholder.style.display = "none";
+
+  const rarityBox = document.getElementById("rarity");
+  rarityBox.textContent = rarity;
+  rarityBox.className = "rarity " + rarity;
+
+  if (!collected.includes(index)) {
+    collected.push(index);
+  }
+
+  document.getElementById("collection").textContent =
+    "已收藏 " + collected.length + " / 8 張";
+
+  document.getElementById("collectionList").innerHTML =
+    collected.map(i =>
+      "<span class='collection-item'>小卡 " +
+      (i + 1) + "</span>"
+    ).join("");
+}
 
 </script>
+
 </body>
 </html>
 
