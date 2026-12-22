@@ -1157,6 +1157,7 @@ const rarities = [
 
 let collected = new Set();
 let currentCard = null;
+let drawHistory = [];
 
 function getRarity() {
   const random = Math.random() * 100;
@@ -1181,7 +1182,13 @@ function drawCard() {
     index: index,
     rarity: rarity
   };
+drawHistory.unshift({
+  index: index,
+  rarity: rarity,
+  time: new Date().toLocaleString('zh-TW')
+});
 
+renderHistory();
   setTimeout(() => {
     const image = document.getElementById('drawnImage');
     const placeholder = document.getElementById('cardPlaceholder');
