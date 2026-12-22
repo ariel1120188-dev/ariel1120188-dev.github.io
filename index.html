@@ -1253,7 +1253,6 @@ function drawCard() {
     drawHistory.unshift({
   index: index,
   rarity: rarity,
-  time: new Date().toLocaleString('zh-TW')
 });
   setTimeout(() => {
     const image = document.getElementById('drawnImage');
@@ -1311,8 +1310,7 @@ document.getElementById('idolCard').addEventListener('click', function() {
     const info = document.createElement('div');
     info.innerHTML =
       '<strong>CARD ' + String(record.index + 1).padStart(2, '0') + '</strong>' +
-      '<span>' + record.rarity + '</span>' +
-      '<small>' + record.time + '</small>';
+      '<span>' + record.rarity + '</span>' 
 
     item.appendChild(img);
     item.appendChild(info);
