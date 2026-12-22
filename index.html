@@ -1227,7 +1227,54 @@ document.getElementById('idolCard').addEventListener('click', function() {
     this.classList.toggle('flipped');
   }
 });
+function renderHistory() {
+  const historyGrid = document.getElementById('historyGrid');
+  const historyCount = document.getElementById('historyCount');
 
+  historyGrid.innerHTML = '';
+
+  historyCount.textContent = '總抽卡次數：' + drawHistory.length;
+
+  drawHistory.forEach((record, i) => {
+    const item = document.createElement('div');
+    item.className = 'history-item';
+
+    const img = document.createElement('img');
+    img.src = cardFiles[record.index];
+    img.alt = '抽卡紀錄';
+
+    const info = document.createElement('div');
+    info.innerHTML =
+      '<strong>CARD ' + String(record.index + 1).padStart(2, '0') + '</strong>' +
+      '<span>' + record.rarity + '</span>' +
+      '<small>' + record.time + '</small>';
+
+    item.appendChild(img);
+    item.appendChild(info);
+
+    item.addEventListener('click', function() {
+      currentCard = record;
+      const card = document.getElementById('idolCard');
+      const image = document.getElementById('drawnImage');
+      const placeholder = document.getElementById('cardPlaceholder');
+
+      card.classList.remove('flipped');
+      image.src = cardFiles[record.index];
+      image.style.display = 'block';
+      placeholder.style.display = 'none';
+
+      document.getElementById('cardName').textContent =
+        'DANIEL · CARD ' + String(record.index + 1).padStart(2, '0');
+
+      document.getElementById('cardRarity').textContent =
+        '✦ ' + record.rarity + ' RARITY ✦';
+
+      card.classList.add('flipped');
+    });
+
+    historyGrid.appendChild(item);
+  });
+}
 function renderCollection() {
   const grid = document.getElementById('collectionGrid');
   grid.innerHTML = '';
