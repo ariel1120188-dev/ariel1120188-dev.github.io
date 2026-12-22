@@ -532,7 +532,65 @@ nav button.selected {
   color: var(--muted);
   margin-top: 12px;
 }
+/* 抽卡回顧 */
 
+.history-toggle {
+  margin-top: 18px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.history-toggle:hover {
+  background: var(--paper);
+  color: var(--text);
+}
+
+#historyPanel {
+  margin-top: 18px;
+  padding: 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+#historyCount {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+#historyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.history-item {
+  cursor: pointer;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.history-item img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.history-item div {
+  margin-top: 5px;
+}
+
+.history-item:hover img {
+  transform: translateY(-3px);
+  transition: 0.2s;
+}
 /* 收藏冊 */
 
 .collection {
@@ -781,6 +839,14 @@ footer {
       <div class="rarity" id="cardRarity">等待你的第一次抽卡</div>
       <button class="draw-btn" onclick="drawCard()">✦ 隨機抽卡 ✦</button>
       <div class="draw-hint">點擊卡片也可以翻面</div>
+      <button class="history-toggle" onclick="toggleHistory()">
+  ◷ 抽卡紀錄
+</button>
+
+<div id="historyPanel" style="display:none;">
+  <div id="historyCount">總抽卡次數：0</div>
+  <div id="historyGrid"></div>
+</div>
     </div>
 
     <div class="collection">
@@ -792,12 +858,6 @@ footer {
     </div>
   </div>
 
-  <div class="history">
-    <h2>DRAW HISTORY</h2>
-    <div class="collection-info">回顧每一次抽到的小卡</div>
-    <div class="history-count" id="historyCount">總抽卡次數：0</div>
-    <div class="history-grid" id="historyGrid"></div>
-  </div>
 </section>
 
 <footer>
@@ -1190,7 +1250,11 @@ function drawCard() {
     index: index,
     rarity: rarity
   };
-
+    drawHistory.unshift({
+  index: index,
+  rarity: rarity,
+  time: new Date().toLocaleString('zh-TW')
+});
   setTimeout(() => {
     const image = document.getElementById('drawnImage');
     const placeholder = document.getElementById('cardPlaceholder');
@@ -1229,7 +1293,66 @@ document.getElementById('idolCard').addEventListener('click', function() {
     this.classList.toggle('flipped');
   }
 });
+  function renderHistory() {
+  const historyGrid = document.getElementById('historyGrid');
+  const historyCount = document.getElementById('historyCount');
 
+  historyGrid.innerHTML = '';
+  historyCount.textContent = '總抽卡次數：' + drawHistory.length;
+
+  drawHistory.forEach((record) => {
+    const item = document.createElement('div');
+    item.className = 'history-item';
+
+    const img = document.createElement('img');
+    img.src = cardFiles[record.index];
+    img.alt = '抽卡紀錄';
+
+    const info = document.createElement('div');
+    info.innerHTML =
+      '<strong>CARD ' + String(record.index + 1).padStart(2, '0') + '</strong>' +
+      '<span>' + record.rarity + '</span>' +
+      '<small>' + record.time + '</small>';
+
+    item.appendChild(img);
+    item.appendChild(info);
+
+    item.addEventListener('click', function() {
+      currentCard = record;
+
+      const card = document.getElementById('idolCard');
+      const image = document.getElementById('drawnImage');
+      const placeholder = document.getElementById('cardPlaceholder');
+
+      card.classList.remove('flipped');
+      image.src = cardFiles[record.index];
+      image.style.display = 'block';
+      placeholder.style.display = 'none';
+
+      document.getElementById('cardName').textContent =
+        'DANIEL · CARD ' + String(record.index + 1).padStart(2, '0');
+
+      document.getElementById('cardRarity').textContent =
+        '✦ ' + record.rarity + ' RARITY ✦';
+
+      card.classList.add('flipped');
+
+      document.getElementById('historyPanel').style.display = 'none';
+    });
+
+    historyGrid.appendChild(item);
+  });
+}
+function toggleHistory() {
+  const panel = document.getElementById('historyPanel');
+
+  if (panel.style.display === 'none') {
+    panel.style.display = 'block';
+    renderHistory();
+  } else {
+    panel.style.display = 'none';
+  }
+}
 function renderCollection() {
   const grid = document.getElementById('collectionGrid');
   grid.innerHTML = '';
