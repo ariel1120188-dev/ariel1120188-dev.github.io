@@ -1129,7 +1129,20 @@ function restartQuiz() {
 
 loadQuestion();
 
-/* 隨機抽卡 */
+function showView(viewId, button) {
+  document.querySelectorAll('.view').forEach(view => {
+    view.classList.remove('active');
+  });
+
+  document.getElementById(viewId).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('selected');
+  });
+
+  button.classList.add('selected');
+}
+  /* 隨機抽卡 */
 
 const cardFiles = Array.from({length:12}, (_,i) =>
   'cards/' + (i + 1) + '.jpg'
